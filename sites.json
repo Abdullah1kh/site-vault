@@ -1,0 +1,34 @@
+[
+  {
+    "type": "mine",
+    "name": "K2 Organics",
+    "url": "https://k2organics.shop",
+    "tags": ["ecommerce", "shopify"],
+    "likes": "Shopify store I built on the Dawn theme.",
+    "added": "2026-11-22"
+  },
+  {
+    "type": "inspiration",
+    "name": "Linear",
+    "url": "https://linear.app",
+    "tags": ["dark", "saas", "typography"],
+    "likes": "Tight spacing, crisp type, subtle gradient glow on the hero.",
+    "added": "2026-11-22"
+  },
+  {
+    "type": "inspiration",
+    "name": "Stripe",
+    "url": "https://stripe.com",
+    "tags": ["saas", "gradient", "animation"],
+    "likes": "The animated gradient background and how dense info still feels calm.",
+    "added": "2026-11-22"
+  },
+  {
+    "type": "inspiration",
+    "name": "Vercel",
+    "url": "https://vercel.com",
+    "tags": ["dark", "minimal", "saas"],
+    "likes": "Black/white restraint, grid lines as decoration.",
+    "added": "2026-11-22"
+  }
+]

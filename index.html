@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Vault — Abdullah Khurram</title>
+  <meta name="description" content="Websites I've built, and websites that inspire me.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Site Vault</h1>
+    <p class="sub">Websites I've built, and websites that inspire me.</p>
+    <nav class="tabs" aria-label="Section">
+      <button data-type="mine" aria-pressed="true">My Work</button>
+      <button data-type="inspiration" aria-pressed="false">Inspiration</button>
+    </nav>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search…" aria-label="Search sites">
+      <div id="tags" class="tags" aria-label="Filter by tag"></div>
+    </div>
+  </header>
+
+  <main id="grid" class="grid" aria-live="polite"></main>
+
+  <dialog id="detail">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <img id="d-img" alt="">
+    <div class="d-body">
+      <h2 id="d-name"></h2>
+      <a id="d-url" target="_blank" rel="noopener"></a>
+      <p id="d-likes"></p>
+      <div id="d-tags" class="tags"></div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
