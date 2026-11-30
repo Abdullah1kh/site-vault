@@ -57,16 +57,21 @@ dialog::backdrop { background: rgb(0 0 0 / .4); }
 .d-body { padding: 20px 24px 24px; }
 .d-body h2 { margin: 0 0 4px; }
 #d-url { color: var(--muted); font-size: .9rem; }
-#d-likes { line-height: 1.6; }
 .close {
   position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%;
   border: 0; background: rgb(255 255 255 / .9); font-size: 20px; cursor: pointer;
 }
 
-.cats { margin-top: 16px; }
-.cats .tag { font-size: .85rem; padding: 6px 12px; }
-#tags { margin-top: 10px; }
-#tags .tag { font-size: .75rem; }
+.kinds { margin-top: 16px; }
+.kinds .tag { font-size: .9rem; padding: 6px 14px; }
+.cats { margin-top: 10px; }
+.cats .tag { font-size: .8rem; }
+.tags[hidden], select[hidden] { display: none; }
+select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
+.kicker { display: block; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+.notes { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 16px 0; line-height: 1.5; }
+.notes dt { color: var(--muted); font-size: .85rem; padding-top: 2px; }
+.notes dd { margin: 0; }
 .more {
   display: block; margin: -48px auto 80px; font: inherit; padding: 10px 20px; cursor: pointer;
   border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg);

@@ -10,16 +10,18 @@
 <body>
   <header>
     <h1>Site Vault</h1>
-    <p class="sub">Websites I've built, and websites that inspire me.</p>
+    <p class="sub">Websites I've built, and sites and sections that inspire me.</p>
     <nav class="tabs" aria-label="Section">
       <button data-type="mine" aria-pressed="true">My Work</button>
       <button data-type="inspiration" aria-pressed="false">Inspiration</button>
     </nav>
     <div class="controls">
-      <input id="q" type="search" placeholder="Search…" aria-label="Search">
+      <input id="q" type="search" placeholder="Search… e.g. urgency" aria-label="Search">
+      <select id="industry" aria-label="Filter by industry"></select>
+      <select id="style" aria-label="Filter by style"></select>
     </div>
-    <div id="cats" class="tags cats" aria-label="Filter by category"></div>
-    <div id="tags" class="tags" aria-label="Filter by tag"></div>
+    <div id="kinds" class="tags kinds" aria-label="Full sites or sections"></div>
+    <div id="cats" class="tags cats" aria-label="Filter by type"></div>
   </header>
 
   <main id="grid" class="grid" aria-live="polite"></main>
@@ -29,9 +31,10 @@
     <form method="dialog"><button class="close" aria-label="Close">×</button></form>
     <img id="d-img" alt="">
     <div class="d-body">
+      <span id="d-kicker" class="kicker"></span>
       <h2 id="d-name"></h2>
       <a id="d-url" target="_blank" rel="noopener"></a>
-      <p id="d-likes"></p>
+      <dl id="d-notes" class="notes"></dl>
       <div id="d-tags" class="tags"></div>
       <button id="copy" class="copy">Copy prompt</button>
     </div>
