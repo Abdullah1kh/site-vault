@@ -3,15 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "add": "node import.mjs && node shoot.mjs",
-    "sort": "node sort.mjs",
-    "shots": "node shoot.mjs",
-    "test": "node test.mjs",
-    "deploy": "rm -rf dist && mkdir dist && cp -R index.html app.js styles.css sites.json favicon.svg apple-touch-icon.png og.png shots dist/ && wrangler deploy",
-    "publish": "git add -A && (git commit -m 'Update vault' || true) && git push && npm run deploy"
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "publish": "git add -A && (git commit -m 'Update archive' || true) && git push && wrangler deploy",
+    "test": "node smoke.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.50.0",
+    "@cloudflare/puppeteer": "^2.0.1",
     "wrangler": "^4.169.1"
   }
 }

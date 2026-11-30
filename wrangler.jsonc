@@ -1,6 +1,13 @@
 {
-  // Static site on Cloudflare (Pages is now part of Workers). Only dist/ is uploaded, built by `npm run deploy`.
+  // AK's Archive: static site in public/ + API Worker (src/worker.js) + free D1 database.
   "name": "aks-archive",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-27",
-  "assets": { "directory": "./dist" }
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/img/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "aks-archive", "database_id": "0f43b6d7-15ae-4986-a682-3c3c5a0c4b66" }
+  ],
+  // Free plan: ~10 browser-minutes/day, used only by "Grab screenshot" in admin mode.
+  "browser": { "binding": "BROWSER" }
 }

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AK's Archive · Website & section design inspiration</title>
+  <meta name="description" content="Abdullah Khurram's design archive: websites I've built, plus full sites and individual sections (headers, footers, heroes, countdown timers) that inspire me.">
+  <meta name="author" content="Abdullah Khurram">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Link previews (iMessage, WhatsApp, LinkedIn, X, Slack…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AK's Archive">
+  <meta property="og:title" content="AK's Archive">
+  <meta property="og:description" content="Websites I've built, and the sites and sections that inspire me.">
+  <meta property="og:url" content="https://aks-archive.coverwall-9d5562.workers.dev/">
+  <meta property="og:image" content="https://aks-archive.coverwall-9d5562.workers.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AK's Archive: Websites I've built, and the sites and sections that inspire me.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="side">
+    <a class="brand" href="./" aria-label="AK's Archive home"><span class="mark" aria-hidden="true">AK</span><span>AK's Archive</span></a>
+
+    <button id="add" class="add" hidden>＋ Add to archive</button>
+
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search the archive…" aria-label="Search">
+      <kbd>/</kbd>
+    </label>
+
+    <nav class="nav" aria-label="Views">
+      <button data-type="inspiration" data-kind="">Inspiration</button>
+      <button data-type="inspiration" data-kind="section">Sections</button>
+      <button data-type="inspiration" data-kind="site">Full sites</button>
+      <button data-type="mine" data-kind="">My Work</button>
+    </nav>
+
+    <div class="group">
+      <p class="label">Filter</p>
+      <select id="industry" aria-label="Filter by industry"></select>
+      <select id="style" aria-label="Filter by style"></select>
+    </div>
+
+    <div class="foot">
+      <p id="count"></p>
+      <div class="foot-links">
+        <button id="settings-btn" class="link" hidden>Settings</button>
+        <button id="logout" class="link" hidden>Log out</button>
+        <button id="login-btn" class="link">Log in</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div id="cats" class="chips" aria-label="Filter by type"></div>
+      <select id="sort" class="sort" aria-label="Sort">
+        <option value="new">Newest</option>
+        <option value="old">Oldest</option>
+        <option value="az">A–Z</option>
+      </select>
+    </div>
+    <div id="grid" class="grid" aria-live="polite"></div>
+    <button id="more" class="more" hidden></button>
+  </main>
+
+  <dialog id="detail">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <img id="d-img" alt="">
+    <div class="d-body">
+      <span id="d-kicker" class="kicker"></span>
+      <h2 id="d-name"></h2>
+      <a id="d-url" target="_blank" rel="noopener"></a>
+      <dl id="d-notes" class="notes"></dl>
+      <div id="d-tags" class="pills"></div>
+      <div class="actions">
+        <button id="copy" class="copy">Copy prompt</button>
+        <button id="edit" class="btn" hidden>Edit</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Admin: add / edit -->
+  <dialog id="editor" class="editor">
+    <form id="ed" method="dialog">
+      <button class="close" value="cancel" formnovalidate aria-label="Close">×</button>
+      <div class="ed-grid">
+        <div class="ed-media">
+          <label id="drop" class="drop" tabindex="0">
+            <input id="file" type="file" accept="image/*" multiple hidden>
+            <div id="previews" class="previews"></div>
+            <p id="drop-hint">Drop images here, paste (⌘V), or click to choose.<br><small>Several at once = one item each.</small></p>
+          </label>
+          <div class="grab">
+            <input name="url" type="url" placeholder="https://… source link (optional)">
+            <button id="grab" type="button" class="btn">Grab screenshot</button>
+          </div>
+          <p id="ed-msg" class="msg" role="status"></p>
+        </div>
+        <div class="ed-fields">
+          <h2 id="ed-title">Add to archive</h2>
+          <div class="seg" role="group" aria-label="Collection">
+            <button type="button" data-set="type" data-val="inspiration">Inspiration</button>
+            <button type="button" data-set="type" data-val="mine">My Work</button>
+          </div>
+          <div class="seg" role="group" aria-label="Kind">
+            <button type="button" data-set="kind" data-val="section">Section</button>
+            <button type="button" data-set="kind" data-val="site">Full site</button>
+          </div>
+          <label>Type <input name="category" list="ed-cats" placeholder="Footer, Hero, Ecommerce…"></label>
+          <label>Title <input name="name" placeholder="e.g. Nike launch countdown"></label>
+          <label>What it is <textarea name="what" rows="2" placeholder="Countdown with flip-card digits"></textarea></label>
+          <label>Use it when <textarea name="useWhen" rows="2" placeholder="a launch or sale needs urgency"></textarea></label>
+          <label>Why I like it <textarea name="likes" rows="2"></textarea></label>
+          <div class="two">
+            <label>Industry <input name="industry" list="ed-inds" placeholder="Fashion, SaaS…"></label>
+            <label>Style tags <input name="tags" placeholder="dark, minimal"></label>
+          </div>
+          <div class="ed-actions">
+            <button id="save" class="copy" type="submit" value="save">Save</button>
+            <button id="delete" class="btn danger" type="button" hidden>Delete</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </dialog>
+  <datalist id="ed-cats"></datalist>
+  <datalist id="ed-inds"></datalist>
+
+  <!-- Admin: settings -->
+  <dialog id="settings" class="settings">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <div class="d-body">
+      <h2>Settings</h2>
+      <section>
+        <h3>Section types</h3>
+        <ul id="cats-section" class="cat-list"></ul>
+        <form class="cat-add" data-kind="section"><input placeholder="New section type, e.g. Product bubble" required><button class="btn">Add</button></form>
+      </section>
+      <section>
+        <h3>Full-site types</h3>
+        <ul id="cats-site" class="cat-list"></ul>
+        <form class="cat-add" data-kind="site"><input placeholder="New site type, e.g. Real estate" required><button class="btn">Add</button></form>
+      </section>
+      <section>
+        <h3>Backup</h3>
+        <p class="muted">Download all titles, notes and tags as a file. Images stay safely in your Cloudflare database.</p>
+        <a class="btn" href="/api/export">Download backup</a>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Admin: login -->
+  <dialog id="login" class="login">
+    <form id="login-form">
+      <h2>Log in</h2>
+      <input name="password" type="password" autocomplete="current-password" placeholder="Admin password" required aria-label="Admin password">
+      <p id="login-msg" class="msg" role="status"></p>
+      <button class="copy">Log in</button>
+    </form>
+  </dialog>
+
+  <div id="dropzone" class="dropzone" hidden><p>Drop to add to the archive</p></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
