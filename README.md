@@ -1,4 +1,4 @@
-# Site Vault
+# AK's Archive
 
 My personal design library: websites I've built, plus full sites and individual sections
 (headers, footers, countdown timers…) that inspire me, with notes on what each one is and when to use it.
@@ -120,6 +120,12 @@ Check size with `du -sh shots`.
 ---
 
 ## Changelog
+
+### 2026-11-30: Named "AK's Archive"
+- New name everywhere, with an **AK** logo mark.
+- **Favicon** (`favicon.svg`), **iPhone home-screen icon** (`apple-touch-icon.png`) and a dark browser theme colour.
+- **Link previews:** sharing the URL in iMessage, WhatsApp, LinkedIn, X or Slack shows a card (`og.png`) with the name and tagline.
+- Proper page title and search description.
 
 ### 2026-11-30: New look
 - **Dark theme** with a fixed left sidebar: search (press `/` to jump to it), views (Inspiration, Sections, Full sites, My Work) and Industry/Style filters.

@@ -1,5 +1,5 @@
 {
-  "name": "site-vault",
+  "name": "ak-archive",
   "private": true,
   "type": "module",
   "scripts": {
@@ -7,7 +7,7 @@
     "sort": "node sort.mjs",
     "shots": "node shoot.mjs",
     "test": "node test.mjs",
-    "deploy": "rm -rf dist && mkdir dist && cp -R index.html app.js styles.css sites.json shots dist/ && wrangler deploy",
+    "deploy": "rm -rf dist && mkdir dist && cp -R index.html app.js styles.css sites.json favicon.svg apple-touch-icon.png og.png shots dist/ && wrangler deploy",
     "publish": "git add -A && (git commit -m 'Update vault' || true) && git push && npm run deploy"
   },
   "devDependencies": {

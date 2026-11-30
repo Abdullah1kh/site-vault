@@ -73,7 +73,7 @@ function render() {
     : [el('p', { className: 'empty', textContent: 'Nothing matches. Try clearing a filter.' })]));
   $('#more').hidden = shown.length <= limit;
   $('#more').textContent = `Show more (${shown.length - limit} left)`;
-  $('#count').textContent = `${sites.length} items in the vault`;
+  $('#count').textContent = `${sites.length} items in the archive`;
 }
 
 function open(s) {
