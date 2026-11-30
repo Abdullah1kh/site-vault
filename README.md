@@ -67,6 +67,14 @@ old-url-redirect/    keeps the old site-vault address redirecting here
 
 ## Changelog
 
+### 2026-11-30: Polish pass (unslop)
+- **Catalogue numbers:** every item has a number like `No. 042`, on its card, in the detail view and in Copy prompt.
+- One graphite colour scale. White is used only for the main action in each view (Add, Save, Copy prompt); selected chips and toggles are a lifted grey with a thin outline.
+- Everything on a 4px spacing grid, 36px nav rows, 40px controls.
+- Five text sizes (12/13/14/16/24), weights 400–500, monospaced meta and counts, no uppercase labels.
+- Line icons instead of text symbols, a flat AK mark instead of a gradient tile, solid card badges instead of frosted glass.
+- One easing curve, 160ms hovers, a small press effect on buttons. Keyboard hints hidden on phones.
+
 ### 2026-11-30: Admin mode (no more terminal)
 - **Log in on the site** and manage everything there: add, edit, delete, replace images.
 - **Paste (⌘V) or drop** images anywhere. Bulk adds work.

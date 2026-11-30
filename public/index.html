@@ -30,11 +30,11 @@
   <aside class="side">
     <a class="brand" href="./" aria-label="AK's Archive home"><span class="mark" aria-hidden="true">AK</span><span>AK's Archive</span></a>
 
-    <button id="add" class="add" hidden>＋ Add to archive</button>
+    <button id="add" class="primary add" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add to archive<kbd>N</kbd></button>
 
     <label class="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search the archive…" aria-label="Search">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Search" aria-label="Search">
       <kbd>/</kbd>
     </label>
 
@@ -71,11 +71,11 @@
       </select>
     </div>
     <div id="grid" class="grid" aria-live="polite"></div>
-    <button id="more" class="more" hidden></button>
+    <button id="more" class="btn more" hidden></button>
   </main>
 
-  <dialog id="detail">
-    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <dialog id="detail" autofocus>
+    <form method="dialog"><button class="close" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></form>
     <img id="d-img" alt="">
     <div class="d-body">
       <span id="d-kicker" class="kicker"></span>
@@ -84,16 +84,16 @@
       <dl id="d-notes" class="notes"></dl>
       <div id="d-tags" class="pills"></div>
       <div class="actions">
-        <button id="copy" class="copy">Copy prompt</button>
+        <button id="copy" class="primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg><span>Copy prompt</span></button>
         <button id="edit" class="btn" hidden>Edit</button>
       </div>
     </div>
   </dialog>
 
   <!-- Admin: add / edit -->
-  <dialog id="editor" class="editor">
+  <dialog id="editor" autofocus class="editor">
     <form id="ed" method="dialog">
-      <button class="close" value="cancel" formnovalidate aria-label="Close">×</button>
+      <button class="close" value="cancel" formnovalidate aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       <div class="ed-grid">
         <div class="ed-media">
           <label id="drop" class="drop" tabindex="0">
@@ -127,7 +127,7 @@
             <label>Style tags <input name="tags" placeholder="dark, minimal"></label>
           </div>
           <div class="ed-actions">
-            <button id="save" class="copy" type="submit" value="save">Save</button>
+            <button id="save" class="primary" type="submit" value="save">Save</button>
             <button id="delete" class="btn danger" type="button" hidden>Delete</button>
           </div>
         </div>
@@ -138,8 +138,8 @@
   <datalist id="ed-inds"></datalist>
 
   <!-- Admin: settings -->
-  <dialog id="settings" class="settings">
-    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <dialog id="settings" autofocus class="settings">
+    <form method="dialog"><button class="close" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></form>
     <div class="d-body">
       <h2>Settings</h2>
       <section>
@@ -161,12 +161,12 @@
   </dialog>
 
   <!-- Admin: login -->
-  <dialog id="login" class="login">
+  <dialog id="login" autofocus class="login">
     <form id="login-form">
       <h2>Log in</h2>
       <input name="password" type="password" autocomplete="current-password" placeholder="Admin password" required aria-label="Admin password">
       <p id="login-msg" class="msg" role="status"></p>
-      <button class="copy">Log in</button>
+      <button class="primary">Log in</button>
     </form>
   </dialog>
 

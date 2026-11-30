@@ -5,6 +5,19 @@ const el = (tag, props = {}, ...kids) => {
   n.append(...kids);
   return n;
 };
+const ICON = {
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/>',
+  out: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+};
+const icon = (name) => {
+  const t = document.createElement('template');
+  t.innerHTML = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>`;
+  return t.content.firstChild;
+};
+// Signature: every item has a catalogue number, like an index card in an archive drawer.
+const no = (s) => `No. ${String(s.id).padStart(3, '0')}`;
 const PAGE = 60; // cards per batch, keeps thousands of entries fast
 const KIND_LABEL = { site: 'Full site', section: 'Section' };
 const SORTS = {
@@ -46,7 +59,7 @@ function card(s) {
     : el('div', { className: 'noshot', textContent: 'No image yet' });
   const c = el('button', { className: 'card' }, media,
     s.category ? el('span', { className: 'badge', textContent: s.category }) : '',
-    el('div', { className: 'info' }, el('h3', { textContent: s.name }), el('p', { textContent: s.what || s.likes || '' })));
+    el('div', { className: 'info' }, el('span', { className: 'no mono', textContent: no(s) }), el('h3', { textContent: s.name }), el('p', { textContent: s.what || s.likes || '' })));
   c.onclick = () => open(s);
   return c;
 }
@@ -84,7 +97,8 @@ function render() {
   $('#grid').replaceChildren(...(shown.length ? shown.slice(0, limit).map(card) : [el('p', { className: 'empty', textContent: empty })]));
   $('#more').hidden = shown.length <= limit;
   $('#more').textContent = `Show more (${shown.length - limit} left)`;
-  $('#count').textContent = `${items.length} items in the archive`;
+  $('#count').textContent = `${items.length} ${items.length === 1 ? 'item' : 'items'}`;
+  $('#count').classList.add('mono');
 }
 
 function open(s) {
@@ -92,17 +106,18 @@ function open(s) {
   $('#d-img').hidden = !s.image;
   $('#d-img').src = s.image || '';
   $('#d-img').alt = s.name;
-  $('#d-kicker').textContent = [s.type === 'mine' ? 'My work' : KIND_LABEL[s.kind], s.category, s.industry].filter(Boolean).join(' · ');
+  $('#d-kicker').textContent = [no(s), s.type === 'mine' ? 'My work' : KIND_LABEL[s.kind], s.category, s.industry].filter(Boolean).join(' · ');
+  $('#d-kicker').classList.add('mono');
   $('#d-name').textContent = s.name;
   $('#d-url').hidden = !s.url;
   if (s.url) {
     $('#d-url').href = s.url;
-    $('#d-url').textContent = s.url.replace(/^https?:\/\//, '') + ' ↗';
+    $('#d-url').replaceChildren(s.url.replace(/^https?:\/\//, '').replace(/\/$/, ''), icon('out'));
   }
   $('#d-notes').replaceChildren(...[['What it is', s.what], ['Use it when', s.useWhen], ['Why I like it', s.likes]]
     .filter(([, v]) => v).flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })]));
   $('#d-tags').replaceChildren(...s.tags.map((t) => el('span', { className: 'pill', textContent: t })));
-  $('#copy').textContent = 'Copy prompt';
+  $('#copy').replaceChildren(icon('copy'), 'Copy prompt');
   $('#edit').hidden = !admin;
   $('#detail').showModal();
 }
@@ -111,7 +126,7 @@ function open(s) {
 function promptFor(s) {
   const what = s.kind === 'section' ? `${(s.category || 'section').toLowerCase()} section` : (s.category || 'website').toLowerCase();
   return [
-    `Use this as a design reference for a ${what}:`,
+    `Use this as a design reference for a ${what} (AK's Archive ${no(s)}):`,
     s.image && `Screenshot: ${new URL(s.image, location.href).href}`,
     s.url && `Source: ${s.url}`,
     s.what && `What it is: ${s.what}`,
@@ -276,7 +291,7 @@ function renderSettings() {
       const n = items.filter((s) => s.kind === k && s.category === name).length;
       const input = el('input', { value: name, 'aria-label': `Rename ${name}` });
       input.onchange = () => catAction({ action: 'rename', kind: k, name, newName: input.value });
-      const x = el('button', { className: 'x', textContent: '×', title: 'Delete type', 'aria-label': `Delete ${name}` });
+      const x = el('button', { className: 'x', title: 'Delete type', 'aria-label': `Delete ${name}` }, icon('x'));
       x.onclick = () => {
         if (n && !confirm(`Delete type "${name}"? Its ${n} item(s) stay in the archive, just without a type.`)) return;
         catAction({ action: 'delete', kind: k, name });
@@ -317,7 +332,7 @@ $('#login-form').onsubmit = async (e) => {
 // ---------- wiring ----------
 $('#copy').onclick = async () => {
   await navigator.clipboard.writeText(promptFor(current));
-  $('#copy').textContent = 'Copied ✓';
+  $('#copy').replaceChildren(icon('check'), 'Copied');
 };
 $('#edit').onclick = () => openEditor(current);
 $('#add').onclick = () => openEditor();
