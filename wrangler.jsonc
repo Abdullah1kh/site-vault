@@ -1,6 +1,6 @@
 {
   // Static site on Cloudflare (Pages is now part of Workers). Only dist/ is uploaded, built by `npm run deploy`.
-  "name": "site-vault",
+  "name": "aks-archive",
   "compatibility_date": "2026-11-27",
   "assets": { "directory": "./dist" }
 }

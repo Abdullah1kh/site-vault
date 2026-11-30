@@ -3,7 +3,7 @@
 My personal design library: websites I've built, plus full sites and individual sections
 (headers, footers, countdown timers…) that inspire me, with notes on what each one is and when to use it.
 
-- **Live (Cloudflare):** https://site-vault.coverwall-9d5562.workers.dev
+- **Live (Cloudflare):** https://aks-archive.coverwall-9d5562.workers.dev
 - **Code:** https://github.com/Abdullah1kh/site-vault
 
 ---
@@ -122,6 +122,7 @@ Check size with `du -sh shots`.
 ## Changelog
 
 ### 2026-11-30: Named "AK's Archive"
+- **New address:** https://aks-archive.coverwall-9d5562.workers.dev. The old `site-vault.…workers.dev` link permanently redirects here (see `old-url-redirect/`).
 - New name everywhere, with an **AK** logo mark.
 - **Favicon** (`favicon.svg`), **iPhone home-screen icon** (`apple-touch-icon.png`) and a dark browser theme colour.
 - **Link previews:** sharing the URL in iMessage, WhatsApp, LinkedIn, X or Slack shows a card (`og.png`) with the name and tagline.

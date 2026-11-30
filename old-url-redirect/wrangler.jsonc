@@ -1,0 +1,6 @@
+{
+  // Replaces the old "site-vault" project so old links keep working. Deploy: cd old-url-redirect && npx wrangler deploy
+  "name": "site-vault",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-27"
+}
