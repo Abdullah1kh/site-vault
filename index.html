@@ -16,12 +16,14 @@
       <button data-type="inspiration" aria-pressed="false">Inspiration</button>
     </nav>
     <div class="controls">
-      <input id="q" type="search" placeholder="Search…" aria-label="Search sites">
-      <div id="tags" class="tags" aria-label="Filter by tag"></div>
+      <input id="q" type="search" placeholder="Search…" aria-label="Search">
     </div>
+    <div id="cats" class="tags cats" aria-label="Filter by category"></div>
+    <div id="tags" class="tags" aria-label="Filter by tag"></div>
   </header>
 
   <main id="grid" class="grid" aria-live="polite"></main>
+  <button id="more" class="more" hidden></button>
 
   <dialog id="detail">
     <form method="dialog"><button class="close" aria-label="Close">×</button></form>
@@ -31,6 +33,7 @@
       <a id="d-url" target="_blank" rel="noopener"></a>
       <p id="d-likes"></p>
       <div id="d-tags" class="tags"></div>
+      <button id="copy" class="copy">Copy prompt</button>
     </div>
   </dialog>
 

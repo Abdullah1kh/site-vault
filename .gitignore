@@ -1,2 +1,4 @@
 node_modules
 .impeccable/hook.cache.json
+# originals stay local; only compressed copies in shots/ are published
+inbox/

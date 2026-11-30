@@ -62,3 +62,17 @@ dialog::backdrop { background: rgb(0 0 0 / .4); }
   position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%;
   border: 0; background: rgb(255 255 255 / .9); font-size: 20px; cursor: pointer;
 }
+
+.cats { margin-top: 16px; }
+.cats .tag { font-size: .85rem; padding: 6px 12px; }
+#tags { margin-top: 10px; }
+#tags .tag { font-size: .75rem; }
+.more {
+  display: block; margin: -48px auto 80px; font: inherit; padding: 10px 20px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg);
+}
+.more[hidden] { display: none; }
+.copy {
+  margin-top: 16px; font: inherit; padding: 8px 16px; border: 0; border-radius: 8px;
+  background: var(--fg); color: var(--bg); cursor: pointer;
+}

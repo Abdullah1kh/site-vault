@@ -10,12 +10,13 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 },
   // some hosts (e.g. Shopify) stall headless user agents
   userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' });
 for (const s of sites) {
+  if (s.image || !s.url) continue; // imported images already have a file
   const file = `shots/${slug(s.url)}.jpg`;
   if (existsSync(file)) continue;
   try {
     await page.goto(s.url, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await page.waitForTimeout(4000); // let hero animations settle
-    await page.screenshot({ path: file, type: 'jpeg', quality: 80 });
+    await page.screenshot({ path: file, type: 'jpeg', quality: 60 });
     console.log('saved', file);
   } catch (e) {
     console.log('FAILED', s.url, '-', e.message.split('\n')[0]);
