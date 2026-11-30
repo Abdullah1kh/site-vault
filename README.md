@@ -121,6 +121,14 @@ Check size with `du -sh shots`.
 
 ## Changelog
 
+### 2026-11-30: New look
+- **Dark theme** with a fixed left sidebar: search (press `/` to jump to it), views (Inspiration, Sections, Full sites, My Work) and Industry/Style filters.
+- **Chip bar** across the top for types (Footer, Hero, Ecommerce…), biggest first, plus a Newest / Oldest / A–Z sort.
+- **Masonry grid:** images keep their real shape, so tall sections and wide sites mix naturally. 3 columns on desktop, 2 on phones.
+- **Cards** show the type as a badge. Hovering shows the name and "What it is".
+- The site always loads the latest `sites.json`, so new items appear right after publishing.
+- Sorting page: dark theme, and it now hides the empty form when there's nothing left to sort.
+
 ### 2026-11-30: Section library + Cloudflare
 - **Full sites vs Sections.** Every item is now either a whole website or a single section (footer, header, countdown timer…).
 - **Layered filters.** Kind → Type → Industry → Style, with counts on each button.
